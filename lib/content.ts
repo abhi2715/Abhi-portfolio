@@ -165,7 +165,6 @@ export const moreWork = [
   { name: "ResumeIQ", text: "Résumé-to-job matching with sentence embeddings, skill-gap analysis and LLM advice.", repo: "https://github.com/abhi2715/resume-matchmaking" },
   { name: "Healthcare intake and triage", text: "Multi-agent intake flow with n8n and deterministic safety rules, on synthetic data.", repo: "https://github.com/abhi2715/n8n-healthcare" },
   { name: "AI data analytics chatbot", text: "Questions in plain English answered by SQL that runs in the browser.", repo: "https://github.com/abhi2715/business-analyst" },
-  { name: "AgriRoute", text: "Crop price forecasting and sell-decision optimisation for farmers.", repo: "https://github.com/abhi2715/farmer-price-assistant" },
 ];
 
 export const capabilities = [

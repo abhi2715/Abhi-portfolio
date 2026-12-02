@@ -14,7 +14,6 @@ const coach = { name: "Conversation Coach", href: "#conversation-coach" };
 const fp = { name: "Fingerprint study", href: "#fingerprint" };
 const lab = { name: "ML experiments", href: "#ml" };
 const resumeiq = { name: "ResumeIQ", href: gh("resume-matchmaking") };
-const agri = { name: "AgriRoute", href: gh("farmer-price-assistant") };
 const esrgan = { name: "Face super-resolution", href: gh("Fine-Tuned-Real-ESRGAN-for-Face-Image-Super-Resolution-Using-Paired-High-Low-Resolution-Datasets") };
 const triage = { name: "Healthcare triage", href: gh("n8n-healthcare") };
 const sql = { name: "Analytics chatbot", href: gh("business-analyst") };
@@ -29,14 +28,13 @@ export const skills: Skill[] = [
   { name: "Human-in-the-loop", pattern: /human[- ]in[- ]the[- ]loop|guardrails?|human review/i, evidence: [lexi], how: "Review gates that a policy cannot bypass for unverified quotes." },
   { name: "OpenAI API", pattern: /openai|\bgpt[- ]?[0-9o]/i, evidence: [hrms, resumeiq], how: "GPT-4o-mini agent and structured extraction." },
   { name: "Embeddings and semantic search", pattern: /embeddings?|semantic (search|similarity|matching)|sentence[- ]transformers/i, evidence: [resumeiq], how: "Sentence embeddings with cosine similarity." },
-  { name: "Python", pattern: /\bpython\b/i, evidence: [lexi, coach, agri], how: "Backends and model training." },
-  { name: "Machine learning", pattern: /machine learning|\bml\b|model (training|evaluation|development)/i, evidence: [lab, agri, coach], how: "Training, evaluation and error analysis." },
+  { name: "Python", pattern: /\bpython\b/i, evidence: [lexi, coach], how: "Backends and model training." },
+  { name: "Machine learning", pattern: /machine learning|\bml\b|model (training|evaluation|development)/i, evidence: [lab, coach], how: "Training, evaluation and error analysis." },
   { name: "Deep learning", pattern: /deep learning|neural net|\bcnns?\b|convolutional|transfer learning/i, evidence: [coach, esrgan, fp], how: "CNNs, transfer learning and fine-tuning." },
   { name: "PyTorch", pattern: /py ?torch/i, evidence: [coach], how: "ResNet-18 fine-tuned on FER+." },
   { name: "TensorFlow / Keras", pattern: /tensor ?flow|\bkeras\b/i, evidence: [fp, lab], how: "Custom CNNs." },
   { name: "scikit-learn", pattern: /scikit|sklearn/i, evidence: [fp], how: "Evaluation and resampling." },
   { name: "Computer vision", pattern: /computer vision|image (classification|processing|recognition)|opencv|face (detection|recognition)|super[- ]resolution/i, evidence: [coach, esrgan, fp], how: "Detection, alignment, classification and super-resolution." },
-  { name: "Time-series forecasting", pattern: /forecast|time[- ]series|lightgbm|gradient boost|prophet/i, evidence: [agri], how: "LightGBM against Prophet and a seasonal baseline (synthetic data)." },
   { name: "ONNX and inference optimisation", pattern: /\bonnx\b|inference (optimi|latency)|model (deployment|serving|optimi)/i, evidence: [coach], how: "ONNX Runtime export with measured per-stage latency." },
   { name: "NLP", pattern: /\bnlp\b|natural language processing|text processing/i, evidence: [nexus, resumeiq], how: "Stemming, query expansion and skill extraction." },
   { name: "Text-to-SQL", pattern: /text[- ]to[- ]sql|\bsql\b/i, evidence: [sql, lexi], how: "Model-written SQL run in the browser; SQLite persistence." },
@@ -50,7 +48,7 @@ export const skills: Skill[] = [
   { name: "Model Context Protocol", pattern: /\bmcp\b|model context protocol/i },
   { name: "GraphRAG", pattern: /graph ?rag/i },
   { name: "PostgreSQL", pattern: /postgres/i, evidence: [triage], how: "Relational schema for patient intake." },
-  { name: "Docker", pattern: /docker|container/i, evidence: [lexi, agri], how: "Dockerfile and Compose setups. Basic level." },
+  { name: "Docker", pattern: /docker|container/i, evidence: [lexi], how: "Dockerfile and Compose setups. Basic level." },
   { name: "CI/CD", pattern: /ci\/?cd|github actions|continuous integration/i, evidence: [debate], how: "GitHub Actions workflow." },
 ];
 
@@ -79,6 +77,6 @@ export function analyse(description: string) {
 
 export const samples = [
   { label: "LLM engineer", text: "We need an LLM engineer to build RAG pipelines and AI agents with LangGraph in Python. FastAPI backend, vector databases, and experience with human-in-the-loop review. AWS is a plus." },
-  { label: "ML engineer", text: "Machine learning engineer: train and evaluate deep learning models in PyTorch, handle time-series forecasting, optimise inference with ONNX, and ship with Docker and CI/CD. Kubernetes preferred." },
+  { label: "ML engineer", text: "Machine learning engineer: train and evaluate deep learning models in PyTorch, optimise inference with ONNX, and ship with Docker and CI/CD. Kubernetes preferred." },
   { label: "Full-stack AI", text: "Full-stack AI developer: React and TypeScript front end, Node.js REST APIs, MongoDB, OpenAI API integration and prompt-driven agent features." },
 ];

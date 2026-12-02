@@ -35,12 +35,6 @@ export default function Experiments() {
         <Source name="Face-Expressions-Recognition">Latency report</Source>
       </article>
       <article>
-        <h3>Forecasting crop prices</h3>
-        <p>Mean absolute percentage error across 7, 14 and 30-day horizons with a rolling-origin backtest. Lower is better. The data is synthetic.</p>
-        <Bars unit="%" rows={[["LightGBM", 8.27, true], ["Prophet", 9.92], ["Seasonal naive baseline", 10.51]]} />
-        <Source name="farmer-price-assistant">AgriRoute backtest</Source>
-      </article>
-      <article>
         <h3>Sharpening low-resolution faces</h3>
         <p>Fine-tuned Real-ESRGAN on 3,043 paired face images, validated on 100. The best checkpoint came early, at iteration 2,000 of the run, so more training was not better.</p>
         <dl className="figures">
